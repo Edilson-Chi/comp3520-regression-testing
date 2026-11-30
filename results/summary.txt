@@ -1,0 +1,9 @@
+mean          7 active | AI  7 | random expected 5.8733 | length-matched 6.5059
+median        7 active | AI  7 | random expected 5.6539 | length-matched 6.2571
+median_low    7 active | AI  7 | random expected 4.7166 | length-matched 5.5386
+median_high   7 active | AI  5 | random expected 4.6834 | length-matched 5.4910
+mode          9 active | AI  9 | random expected 5.5492 | length-matched 5.8651
+multimode     9 active | AI  9 | random expected 6.6932 | length-matched 6.7549
+variance      6 active | AI  6 | random expected 5.9124 | length-matched 5.5556
+pvariance     7 active | AI  7 | random expected 5.9069 | length-matched 6.6040
+TOTAL        59 active | AI 57 | random expected 44.9888 | length-matched 48.5722
