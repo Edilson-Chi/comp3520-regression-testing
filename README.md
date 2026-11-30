@@ -29,3 +29,17 @@ Codex designed the experiment, selected the inputs, implemented the runner and a
 ## Package a specific revision
 
 Use `git rev-parse HEAD` for the paper's implementation commit. From a checkout, run `git archive --format=zip --prefix=implementation/ -o ../COMP3520_Implementation.zip HEAD` to reproduce the source snapshot. The paper is distributed separately so it can cite the exact archived commit.
+
+## Temperature-converter follow-up
+
+Edilson wrote the Java method, identified operation order and integer truncation as risks, selected 31°F after a below-freezing prompt, explained the whole-number cases, and proposed −30°F. ChatGPT guided the arithmetic, supplied the Python comparison and Java test harness, ran the trials, and helped with wording. The initial proposal of 64.8°C for 68°F came from the flipped fraction. The initial −1°C for 31°F was corrected to −5/9°C. Expected values in the Java tests were worked out separately from the method.
+
+From the project root, using a JDK (verified with Temurin 25) and Python 3.10+:
+
+    mkdir -p build
+    javac -d build temperature/TemperatureConverter.java temperature/TemperatureConverterTest.java
+    java -cp build TemperatureConverterTest
+    python3 -B temperature_study.py
+    git diff --exit-code -- results/temperature_trials.csv
+
+The Java checks use 32, 68, 31 and −30°F. The last input is a follow-up check outside the comparison range. The Python experiment replays the three faulty formulas against equivalent reference arithmetic with an absolute tolerance of 1e-9. It compares the fixed three inputs with 1,000 suites of three distinct integers sampled uniformly from 0 through 100°F (seed 3520). Each CSV row records the three actual inputs and whether each fault was caught (1) or missed (0). The fixed suite caught all three. Random suites caught the faults in 1,000, 1,000 and 999 trials respectively. These are synthetic teaching faults in one formula. The fixed inputs were chosen with knowledge of the faults.
